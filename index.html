@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="LYRÉ — Music, in its own mood.">
+
+    <title>LYRÉ | Music Player</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+            <button class="mobile-sidebar-close" type="button" aria-label="Close sidebar">
+                &times;
+            </button>
+            <!-- Brand -->
+            <div class="brand">
+                <a href="#home" class="logo">LYRÉ<span></span></a>
+                <p class="brand-tagline">Music, in its own mood.</p>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <p class="nav-heading">MENU</p>
+
+                <a href="#home" class="nav-link active">
+                    <span class="nav-icon">⌂</span>
+                    <span>Discover</span>
+                </a>
+
+                <a href="#search" class="nav-link">
+                    <span class="nav-icon">⌕</span>
+                    <span>Search</span>
+                </a>
+
+                <a href="#playlist" class="nav-link">
+                    <span class="nav-icon">♫</span>
+                    <span>My Playlist</span>
+                </a>
+
+                <a href="#discover" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Albums</span>
+                </a>
+
+            </nav>
+
+            <!-- Library -->
+            <div class="sidebar-library">
+
+                <p class="nav-heading">YOUR LIBRARY</p>
+
+                <a href="#recently-played" class="library-link">
+                    Recently Played
+                </a>
+
+                <a href="#favourites" class="library-link" id="favourites-link">
+                    Favourite Tracks
+                </a>
+
+                <!-- Custom Playlists -->
+                <div class="custom-playlists-sidebar">
+
+                    <div class="library-playlist-heading">
+                        <p class="nav-heading">MY PLAYLISTS</p>
+                    </div>
+
+                    <div id="custom-playlists-list">
+                        <!-- Custom playlists will appear here -->
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <p>MADE FOR YOUR MOOD</p>
+                <span>© 2026 LYRÉ</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- MOBILE BRAND -->
+            <div class="mobile-brand">
+
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+                <div class="mobile-brand-info">
+                    <h1>LYRÉ</h1>
+                    <p>Music, in its own mood.</p>
+                </div>
+
+            </div>
+
+            <!-- Top Navigation -->
+
+            <header class="topbar" id="search">
+
+                <!-- Page Introduction -->
+                <div class="topbar-intro">
+                    <p class="topbar-greeting">YOUR MUSIC SPACE</p>
+                    <h2>Discover your sound</h2>
+                </div>
+
+                <!-- Search -->
+                <div class="search-container">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input type="search" id="music-search" placeholder="Search songs, artists, albums..."
+                        aria-label="Search music">
+
+                </div>
+
+
+            </header>
+
+            <!-- Search Results -->
+            <div class="search-results-section" id="search-results-section" hidden>
+                <div class="search-results-heading">
+                    <h2>Search Results</h2>
+                    <p id="search-results-count"></p>
+                </div>
+
+                <div class="search-results-list" id="search-results-list"></div>
+            </div>
+
+            <!-- Featured Section -->
+
+            <section class="featured-section" id="home">
+
+                <div class="featured-content">
+
+                    <div class="featured-text">
+
+                        <p class="section-eyebrow">
+                            <span class="eyebrow-line"></span>
+                            FEATURED COLLECTION
+                        </p>
+
+                        <p class="featured-label">THIS WEEK'S SELECTION</p>
+
+                        <h1>
+                            Feel the
+                            <span>rhythm</span>
+                        </h1>
+
+                        <p class="featured-description">
+                            A collection of sounds, moods and moments
+                            curated for the way you feel.
+                        </p>
+
+                        <div class="featured-actions">
+                            <button class="primary-btn" id="featured-play">
+                                <span aria-hidden="true">▶</span>
+                                Listen Now
+                            </button>
+
+                            <button class="secondary-btn" id="featured-explore">
+                                Explore Collection
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="featured-artwork">
+
+                        <div class="artwork-frame">
+                            <img src="assets/images/album-2.jpg" alt="Featured album artwork" class="featured-image">
+                        </div>
+
+                        <div class="artwork-caption">
+                            <span>01 / FEATURED</span>
+                            <span>LYRÉ COLLECTION</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Music Collection -->
+
+            <section class="music-section" id="discover">
+
+                <!-- Section Heading -->
+                <div class="section-header">
+
+                    <div>
+                        <p class="section-eyebrow">CURATED FOR YOU</p>
+                        <h2>Explore the collection<span></span></h2>
+                        <p class="section-description">
+                            Sounds worth coming back to.
+                        </p>
+                    </div>
+
+                    <a href="#playlist" class="view-all-link">
+                        View all <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+
+
+                <!-- Album Grid -->
+                <div class="album-grid">
+
+                    <article class="album-card" data-category="pop" data-album="Midnight Dreams">
+                        <div class="album-artwork">
+                            <img src="assets/images/album-1.jpg" alt="Album artwork for Midnight Dreams">
+                            <button class="album-play-btn" aria-label="Play Midnight Dreams">▶</button>
+                        </div>
+                        <h3>Midnight Dreams</h3>
+                        <p>Various Artists</p>
+                    </article>
+
+                    <article class="album-card" data-category="indie" data-album="The Other Side">
+                        <div class="album-artwork">
+                            <img src="assets/images/album-2.jpg" alt="Album artwork for The Other Side">
+                            <button class="album-play-btn" aria-label="Play The Other Side">▶</button>
+                        </div>
+                        <h3>The Other Side</h3>
+                        <p>Indie Collective</p>
+                    </article>
+
+                    <article class="album-card" data-category="ambient" data-album="Slow Motion">
+                        <div class="album-artwork">
+                            <img src="assets/images/album-3.jpg" alt="Album artwork for Slow Motion">
+                            <button class="album-play-btn" aria-label="Play Slow Motion">▶</button>
+                        </div>
+                        <h3>Slow Motion</h3>
+                        <p>Ambient Echo</p>
+                    </article>
+
+                    <article class="album-card" data-category="classical" data-album="Timeless">
+                        <div class="album-artwork">
+                            <img src="assets/images/album-4.jpg" alt="Album artwork for Timeless">
+                            <button class="album-play-btn" aria-label="Play Timeless">▶</button>
+                        </div>
+                        <h3>Timeless</h3>
+                        <p>Elena Rose</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- Playlist Section -->
+
+            <section class="playlist-section" id="playlist">
+
+                <!-- Playlist Header -->
+                <div class="section-header">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR PERSONAL SPACE</p>
+                        <h2>Made for your moments<span></span></h2>
+                        <p class="section-description">
+                            Your favourite sounds, all in one place.
+                        </p>
+                    </div>
+
+                    <div class="playlist-header-actions">
+
+                        <button class="view-all-btn" id="view-all-songs">
+                            View All Songs
+                        </button>
+
+                        <button class="create-playlist-btn" id="create-playlist">
+                            <span aria-hidden="true">＋</span>
+                            Create Playlist
+                        </button>
+
+                    </div>
+
+                </div>
+                <!-- Category Filters -->
+                <div class="category-filters" aria-label="Music categories">
+
+                    <button class="filter-btn active" data-category="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-category="pop">
+                        Pop
+                    </button>
+
+                    <button class="filter-btn" data-category="indie">
+                        Indie
+                    </button>
+
+                    <button class="filter-btn" data-category="classical">
+                        Classical
+                    </button>
+
+                    <button class="filter-btn" data-category="ambient">
+                        Ambient
+                    </button>
+
+                </div>
+
+                <!-- Playlist Content -->
+                <div class="playlist-container">
+
+                    <div class="playlist-heading">
+                        <span>#</span>
+                        <span>TITLE</span>
+                        <span>ALBUM</span>
+                        <span>DATE ADDED</span>
+                        <span>DURATION</span>
+                    </div>
+
+                    <div class="playlist-tracks" id="playlist-tracks">
+
+                        <!-- Tracks will be generated using JavaScript -->
+
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- Recently Played Section -->
+            <section class="playlist-section" id="recently-played">
+
+                <div class="section-header">
+                    <div>
+                        <p class="section-eyebrow">YOUR LISTENING HISTORY</p>
+                        <h2>Recently Played<span></span></h2>
+                        <p class="section-description">
+                            Pick up where your music journey left off.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="playlist-container">
+                    <div class="playlist-tracks" id="recently-played-tracks">
+                    </div>
+                </div>
+
+            </section>
+            <!-- Favourite Tracks Section -->
+            <section class="playlist-section" id="favourites">
+
+                <div class="section-header">
+                    <div>
+                        <p class="section-eyebrow">YOUR PERSONAL COLLECTION</p>
+                        <h2>Favourite Tracks<span></span></h2>
+                        <p class="section-description">
+                            The songs you love, collected in one place.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="playlist-container">
+                    <div class="playlist-tracks" id="favourite-tracks">
+                    </div>
+                </div>
+
+            </section>
+            <!--=====================================
+     CUSTOM PLAYLIST VIEW
+===================================== -->
+
+            <section class="playlist-section" id="custom-playlist-view" hidden>
+
+                <div class="section-header">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR PERSONAL COLLECTION</p>
+
+                        <h2 id="custom-playlist-title">My Playlist</h2>
+
+                        <p id="custom-playlist-description">
+                            Your selected collection of songs.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Playlist Actions -->
+
+                <div class="custom-playlist-actions">
+
+                    <button type="button" id="custom-playlist-play" class="primary-btn">
+                        Play Playlist
+                    </button>
+
+                    <button type="button" id="custom-playlist-add" class="secondary-btn">
+                        Add Songs
+                    </button>
+
+                    <button type="button" id="custom-playlist-rename" class="secondary-btn">
+                        Rename
+                    </button>
+
+                    <button type="button" id="custom-playlist-delete" class="secondary-btn">
+                        Delete
+                    </button>
+
+                </div>
+
+                <!-- Playlist Songs -->
+
+                <div class="playlist-container">
+
+                    <div class="playlist-tracks" id="custom-playlist-tracks">
+                        <!-- Custom playlist songs will appear here -->
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- Mobile Navigation -->
+
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+
+            <a href="#home" class="active">
+                <span aria-hidden="true">⌂</span>
+                Home
+            </a>
+
+            <a href="#search">
+                <span aria-hidden="true">⌕</span>
+                Search
+            </a>
+
+            <a href="#playlist">
+                <span aria-hidden="true">♫</span>
+                Library
+            </a>
+
+            <a href="#favourites">
+                <span aria-hidden="true">♡</span>
+                Favourites
+            </a>
+
+        </nav>
+
+
+        <!-- Persistent Music Player -->
+
+        <footer class="player-bar">
+
+            <!-- Currently Playing Track -->
+            <div class="now-playing">
+
+                <img src="assets/images/album-2.jpg" alt="Currently playing album artwork" class="now-playing-art"
+                    id="player-artwork">
+                <div class="track-info">
+                    <h3 id="player-title">Select a song</h3>
+                    <p id="player-artist">Your music awaits</p>
+                </div>
+
+                <button class="like-btn" id="like-track" aria-label="Add to favourites">
+                    ♡
+                </button>
+
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="playback-area">
+
+                <div class="playback-controls">
+
+                    <div class="repeat-control">
+                        <button id="shuffle-btn" aria-label="Shuffle">⤨</button>
+                        <span id="shuffle-message" class="repeat-message"></span>
+                    </div>
+
+                    <button id="previous-btn" aria-label="Previous track">|◀</button>
+
+                    <button id="play-pause-btn" class="main-play-btn" aria-label="Play">
+                        ▶
+                    </button>
+
+                    <button id="next-btn" aria-label="Next track">▶|</button>
+
+                    <div class="repeat-control">
+                        <button id="repeat-btn" aria-label="Repeat">↻</button>
+                        <span id="repeat-message" class="repeat-message"></span>
+                    </div>
+
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-area">
+
+                    <span id="current-time">0:00</span>
+
+                    <input type="range" id="progress-bar" min="0" max="100" value="0" aria-label="Song progress">
+
+                    <span id="duration">0:00</span>
+
+                </div>
+
+            </div>
+
+            <!-- Volume Controls -->
+            <div class="volume-area">
+
+                <button id="mute-btn" aria-label="Mute volume">🔊</button>
+
+                <input type="range" id="volume-control" min="0" max="100" value="70" aria-label="Volume">
+
+                <button id="expand-player" aria-label="Expand player">
+                    ⛶
+                </button>
+
+            </div>
+
+        </footer>
+
+        <!-- Expanded Full-Screen Player -->
+
+        <section class="expanded-player" id="expanded-player" aria-label="Full-screen music player" hidden>
+
+            <button type="button" class="expanded-close-btn" id="close-expanded-player" aria-label="Minimize player">
+                ↓
+            </button>
+
+            <div class="expanded-player-content">
+
+                <p class="expanded-player-label">NOW PLAYING</p>
+
+                <img src="assets/images/album-2.jpg" alt="Currently playing album artwork"
+                    class="expanded-player-artwork" id="expanded-player-artwork">
+
+                <div class="expanded-track-info">
+                    <h2 id="expanded-player-title">Select a song</h2>
+                    <p id="expanded-player-artist">Your music awaits</p>
+                </div>
+
+                <!-- Playback Controls -->
+                <div class="expanded-controls">
+
+                    <div class="repeat-control">
+                        <button id="expanded-shuffle-btn" aria-label="Shuffle">⤨</button>
+                        <span id="expanded-shuffle-message" class="repeat-message"></span>
+                    </div>
+                    <button type="button" id="expanded-previous-btn" aria-label="Previous track">|◀</button>
+
+                    <button type="button" id="expanded-play-pause-btn" aria-label="Play">▶</button>
+
+                    <button type="button" id="expanded-next-btn" aria-label="Next track">▶|</button>
+
+                    <div class="repeat-control">
+                        <button type="button" id="expanded-repeat-btn" aria-label="Repeat">↻</button>
+                        <span id="expanded-repeat-message" class="repeat-message"></span>
+                    </div>
+
+                </div>
+
+                <!-- Song Progress -->
+                <div class="expanded-progress-area">
+
+                    <span id="expanded-current-time">0:00</span>
+
+                    <input type="range" id="expanded-progress-bar" min="0" max="100" value="0"
+                        aria-label="Song progress">
+
+                    <span id="expanded-duration">0:00</span>
+
+                </div>
+
+                <!-- Volume -->
+                <div class="expanded-volume-area">
+
+                    <button type="button" id="expanded-mute-btn" aria-label="Mute volume">🔊</button>
+
+                    <input type="range" id="expanded-volume-control" min="0" max="100" value="70" aria-label="Volume">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Create Playlist Modal -->
+
+        <dialog class="create-playlist-modal" id="create-playlist-modal">
+
+            <div class="modal-header">
+                <h2>Create Playlist<span>.</span></h2>
+
+                <button type="button" class="modal-close-btn" id="close-playlist-modal">
+                    &times;
+                </button>
+            </div>
+
+            <p class="modal-description">
+                Create your own collection of favourite sounds.
+            </p>
+
+            <form id="create-playlist-form">
+
+                <label for="playlist-name">Playlist Name</label>
+
+                <input type="text" id="playlist-name" placeholder="e.g. Evening Vibes" maxlength="40" required>
+
+                <p class="playlist-error" id="playlist-error" hidden></p>
+
+                <!-- Song Selection -->
+                <div class="playlist-song-selection">
+
+                    <div class="song-selection-header">
+                        <h3>Select Songs</h3>
+                        <span id="selected-song-count">0 selected</span>
+                    </div>
+
+                    <input type="search" id="playlist-song-search" placeholder="Search songs or artists..."
+                        aria-label="Search songs">
+
+                    <div class="playlist-song-list" id="playlist-song-list">
+                        <!-- Songs will be generated using JavaScript -->
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create Playlist
+                </button>
+
+            </form>
+
+        </dialog>
+
+        <!-- Rename Playlist Modal -->
+        <dialog class="rename-playlist-modal" id="rename-playlist-modal">
+
+            <div class="modal-header">
+                <h2>Rename Playlist</h2>
+
+                <button type="button" class="modal-close-btn" id="close-rename-modal">
+                    &times;
+                </button>
+            </div>
+
+            <p class="modal-description">
+                Give your playlist a new name.
+            </p>
+
+            <form id="rename-playlist-form">
+
+                <label for="rename-playlist-name">
+                    Playlist Name
+                </label>
+
+                <input type="text" id="rename-playlist-name" placeholder="Enter new playlist name" maxlength="40"
+                    required>
+
+                <p class="playlist-error" id="rename-playlist-error" hidden></p>
+
+                <div class="rename-modal-actions">
+
+                    <button type="button" class="secondary-btn" id="cancel-rename">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Rename Playlist
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+
+        <!-- Delete Playlist Confirmation Modal -->
+
+        <dialog class="delete-playlist-modal" id="delete-playlist-modal">
+
+            <div class="modal-header">
+                <h2>Delete Playlist</h2>
+
+                <button type="button" class="modal-close-btn" id="close-delete-modal">
+                    &times;
+                </button>
+            </div>
+
+            <p class="modal-description">
+                Are you sure you want to delete this playlist?
+                This action cannot be undone.
+            </p>
+
+            <div class="delete-modal-actions">
+
+                <button type="button" class="secondary-btn" id="cancel-delete">
+                    Cancel
+                </button>
+
+                <button type="button" class="primary-btn" id="confirm-delete">
+                    Delete Playlist
+                </button>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- Audio Engine -->
+        <audio id="audio-player" preload="metadata"></audio>
+
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
